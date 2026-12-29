@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/god_ray.gdshader" id="1"]
+[ext_resource type="Script" path="res://scripts/god_ray_halo.gd" id="2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ray"]
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/pearl_core_color = Color(1, 0.984, 0.91, 1)
+shader_parameter/ray_color = Color(1, 0.89, 0.6, 1)
+shader_parameter/mid_gold_color = Color(1, 0.82, 0.4, 1)
+shader_parameter/honey_color = Color(1, 0.722, 0.302, 1)
+shader_parameter/scatter_tint = Color(0.914, 0.604, 0.208, 1)
+shader_parameter/intensity = 0.66
+
+[sub_resource type="QuadMesh" id="QuadMesh_ray"]
+material = SubResource("ShaderMaterial_ray")
+size = Vector2(10.4, 28.0)
+
+[node name="GodRay" type="MeshInstance3D"]
+transform = Transform3D(0.939693, 0.34202, 0, -0.34202, 0.939693, 0, 0, 0, 1, 0, 0, -3.5)
+mesh = SubResource("QuadMesh_ray")
+script = ExtResource("2")

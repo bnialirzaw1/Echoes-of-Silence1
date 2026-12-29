@@ -1,0 +1,86 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/chapter_02_controller.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/forest_camera.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/lumi.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="4"]
+[ext_resource type="Script" path="res://scripts/depth_layer_manager.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/cinematic_bokeh_system.gd" id="6"]
+
+[sub_resource type="Environment" id="Environment_ch02"]
+background_mode = 1
+background_color = Color(0.057, 0.080, 0.136, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.266, 0.333, 0.443, 1)
+ambient_light_energy = 0.46
+tonemap_mode = 4
+tonemap_exposure = 0.96
+tonemap_white = 6.0
+glow_enabled = true
+glow_levels/1 = 0.0
+glow_levels/2 = 0.26
+glow_levels/3 = 0.58
+glow_levels/4 = 0.48
+glow_levels/5 = 0.26
+glow_levels/6 = 0.08
+glow_levels/7 = 0.0
+glow_normalized = true
+glow_intensity = 0.52
+glow_strength = 0.55
+glow_bloom = 0.0
+glow_blend_mode = 1
+glow_hdr_threshold = 1.25
+glow_hdr_scale = 1.45
+glow_hdr_luminance_cap = 3.8
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.184, 0.209, 0.321, 1)
+fog_density = 0.56
+fog_depth_curve = 0.78
+fog_depth_begin = 22.0
+fog_depth_end = 86.0
+adjustment_enabled = true
+adjustment_brightness = 0.99
+adjustment_contrast = 1.02
+adjustment_saturation = 1.05
+
+[node name="Chapter02" type="Node3D" groups=["pf_scene"]]
+script = ExtResource("1")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_ch02")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.848048, 0.37471, -0.37471, 0, 0.707107, 0.707107, 0.529919, -0.59966, 0.59966, 0, 38, 18)
+light_color = Color(0.802, 0.860, 0.892, 1)
+light_energy = 0.72
+shadow_enabled = true
+shadow_blur = 2.4
+
+[node name="ForestCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3.2, 22)
+projection = 1
+current = true
+size = 13.5
+far = 160.0
+script = ExtResource("2")
+world_min_x = 4.0
+world_max_x = 2730.0
+world_min_y = -32.0
+world_max_y = 112.0
+target_path = NodePath("../Lumi")
+
+[node name="Lumi" parent="." instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.2, 0)
+
+[node name="HUD" parent="." instance=ExtResource("4")]
+
+[node name="ParallaxLayers" type="Node3D" parent="."]
+script = ExtResource("5")
+atmospheric_fog_color = Color(0.085, 0.095, 0.195, 1)
+world_max_height = 95.0
+nocturnal_moonlit_mode = true
+
+[node name="CinematicBokeh" type="Node3D" parent="."]
+script = ExtResource("6")
+nocturnal_moonlit_mode = true

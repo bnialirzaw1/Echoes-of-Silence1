@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/memory_tree_landmark.gd" id="1"]
+
+[node name="MemoryTreeLandmark" type="Node3D" groups=["memory_tree_landmark", "pf_entity"]]
+script = ExtResource("1")

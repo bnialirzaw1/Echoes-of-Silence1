@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/hanging_island.glb" id="1"]
+[ext_resource type="Script" path="res://scripts/hanging_platform.gd" id="2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_isl"]
+size = Vector3(2.5, 1.3, 2.0)
+
+[node name="HangingIsland" type="AnimatableBody3D" groups=["pf_entity", "reactive_platform"]]
+sync_to_physics = true
+script = ExtResource("2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.65, 0)
+shape = SubResource("BoxShape3D_isl")
+
+[node name="Visual" parent="." instance=ExtResource("1")]

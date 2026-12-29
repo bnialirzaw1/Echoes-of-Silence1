@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/curved_ancient_tree.glb" id="1"]
+[ext_resource type="Script" path="res://scripts/forest_landmark.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/root_system.tscn" id="3"]
+
+[node name="CurvedAncientTree" type="Node3D" groups=["pf_entity"]]
+script = ExtResource("2")
+tint = Color(0.46, 0.72, 0.66, 1)
+triplanar_scale = 0.16
+wet_roughness = 0.44
+
+[node name="Visual" parent="." instance=ExtResource("1")]
+
+[node name="ButtressRoots" parent="." instance=ExtResource("3")]
+transform = Transform3D(0.92, 0, 0, 0, 0.88, 0, 0, 0, 0.88, 0, -0.15, 0)
+root_archetype = "buttress"
+humidity = 0.70
+enable_hanging_vegetation = false

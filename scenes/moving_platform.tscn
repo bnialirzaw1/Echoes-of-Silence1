@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/plat_hanging_garden.glb" id="1"]
+[ext_resource type="Script" path="res://scripts/moving_platform.gd" id="2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_moving"]
+size = Vector3(2.9, 0.72, 2.0)
+
+[node name="MovingPlatform" type="AnimatableBody3D" groups=["pf_entity", "reactive_platform"]]
+sync_to_physics = true
+script = ExtResource("2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.36, 0)
+shape = SubResource("BoxShape3D_moving")
+
+[node name="Visual" parent="." instance=ExtResource("1")]
+transform = Transform3D(0.76, 0, 0, 0, 0.88, 0, 0, 0, 0.85, 0, 0, 0)

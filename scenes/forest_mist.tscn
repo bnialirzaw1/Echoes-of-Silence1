@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/forest_mist.gdshader" id="1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mist"]
+render_priority = 1
+shader = ExtResource("1")
+shader_parameter/mist_color = Color(0.14, 0.56, 0.60, 1)
+shader_parameter/drift_speed = 0.14
+shader_parameter/density = 0.22
+
+[sub_resource type="QuadMesh" id="QuadMesh_mist"]
+material = SubResource("ShaderMaterial_mist")
+size = Vector2(26.0, 9.5)
+
+[node name="ForestMist" type="Node3D" groups=["pf_entity"]]
+
+[node name="MistMesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("QuadMesh_mist")

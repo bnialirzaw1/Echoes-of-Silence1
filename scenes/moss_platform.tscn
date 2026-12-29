@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/moss_platform.glb" id="1"]
+[ext_resource type="Script" path="res://scripts/mossy_surface.gd" id="2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_plat"]
+size = Vector3(3.9, 0.9, 2.2)
+
+[node name="MossPlatform" type="StaticBody3D" groups=["pf_entity"]]
+script = ExtResource("2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 0)
+shape = SubResource("BoxShape3D_plat")
+
+[node name="Visual" parent="." instance=ExtResource("1")]
