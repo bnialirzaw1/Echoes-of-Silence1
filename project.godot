@@ -4,8 +4,14 @@ config_version=5
 [application]
 
 config/name="Echoes of Silence — Chapter 01"
-run/main_scene="res://scenes/title_screen.tscn"
+run/main_scene="res://scenes/boot_loader.tscn"
 config/features=PackedStringArray("4.5", "GL Compatibility")
+boot_splash/bg_color=Color(0.016, 0.027, 0.035, 1)
+boot_splash/show_image=true
+boot_splash/image="res://assets/textures/boot_splash.png"
+boot_splash/fullsize=true
+boot_splash/use_filter=true
+config/icon="res://assets/textures/app_icon.png"
 
 [autoload]
 
@@ -135,6 +141,7 @@ textures/default_filters/anisotropic_filtering_level=3
 textures/vram_compression/import_s3tc_bptc=true
 textures/vram_compression/import_etc2_astc=true
 renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
 renderer/rendering_method.web="gl_compatibility"
 anti_aliasing/quality/msaa_3d=1
 lights_and_shadows/directional_shadow/size=2048
