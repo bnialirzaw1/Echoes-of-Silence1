@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/spirit_energy_orb.gd" id="1"]
+
+[node name="SpiritEnergyOrb" type="Area3D" groups=["pf_entity"]]
+monitoring = true
+monitorable = false
+script = ExtResource("1")

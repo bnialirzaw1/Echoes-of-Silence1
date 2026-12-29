@@ -1,0 +1,67 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/waterfall.gdshader" id="1"]
+[ext_resource type="Shader" path="res://assets/shaders/water_pool.gdshader" id="2"]
+[ext_resource type="Shader" path="res://assets/shaders/forest_mist.gdshader" id="3"]
+[ext_resource type="Script" path="res://scripts/water_pool_controller.gd" id="4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wf"]
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/speed = 1.45
+shader_parameter/deep_tint = Color(0.08, 0.58, 0.72, 1)
+shader_parameter/foam_tint = Color(0.64, 0.97, 1, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_wf"]
+material = SubResource("ShaderMaterial_wf")
+size = Vector2(3.8, 18.0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pool"]
+render_priority = 0
+shader = ExtResource("2")
+shader_parameter/deep_color = Color(0.03, 0.24, 0.32, 1)
+shader_parameter/reflect_color = Color(0.32, 0.90, 0.96, 1)
+shader_parameter/caustic_color = Color(0.74, 0.99, 1, 1)
+shader_parameter/gold_sun_color = Color(1, 0.88, 0.58, 1)
+shader_parameter/flow_speed = 1.15
+shader_parameter/ripple_scale = 8.5
+shader_parameter/alpha_strength = 0.86
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_pool"]
+material = SubResource("ShaderMaterial_pool")
+size = Vector2(6.5, 3.6)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_splash"]
+render_priority = 1
+shader = ExtResource("3")
+shader_parameter/mist_color = Color(0.34, 0.90, 0.96, 1)
+shader_parameter/drift_speed = 0.35
+shader_parameter/density = 0.34
+
+[sub_resource type="QuadMesh" id="QuadMesh_splash"]
+material = SubResource("ShaderMaterial_splash")
+size = Vector2(6.2, 3.6)
+
+[node name="Waterfall" type="Node3D" groups=["pf_entity"]]
+
+[node name="WaterMesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("QuadMesh_wf")
+
+[node name="SplashPool" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8.5, 0.8)
+mesh = SubResource("PlaneMesh_pool")
+script = ExtResource("4")
+pool_radius_x = 3.25
+pool_radius_z = 1.8
+
+[node name="SplashMist" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.2, 0.4)
+mesh = SubResource("QuadMesh_splash")
+
+[node name="WaterLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.5, 2.0)
+light_color = Color(0.24, 0.90, 0.96, 1)
+light_energy = 1.05
+light_cull_mask = 1
+omni_range = 11.0
+omni_attenuation = 1.5

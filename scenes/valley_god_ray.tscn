@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/god_ray.gdshader" id="1"]
+[ext_resource type="Script" path="res://scripts/god_ray_halo.gd" id="2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vray"]
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/ray_color = Color(1, 0.88, 0.44, 1)
+shader_parameter/mid_gold_color = Color(0.96, 0.74, 0.28, 1)
+shader_parameter/scatter_tint = Color(0.32, 0.92, 0.84, 1)
+shader_parameter/intensity = 0.72
+
+[sub_resource type="QuadMesh" id="QuadMesh_vray"]
+material = SubResource("ShaderMaterial_vray")
+size = Vector2(10.6, 34.0)
+
+[node name="ValleyGodRay" type="MeshInstance3D"]
+transform = Transform3D(0.920505, 0.390731, 0, -0.390731, 0.920505, 0, 0, 0, 1, 0, 0, -3.5)
+mesh = SubResource("QuadMesh_vray")
+script = ExtResource("2")
+crown_offset_y = 10.8
+crown_radius = 2.85

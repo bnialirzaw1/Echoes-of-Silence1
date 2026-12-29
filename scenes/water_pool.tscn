@@ -1,0 +1,33 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/water_pool.gdshader" id="1"]
+[ext_resource type="Script" path="res://scripts/water_pool_controller.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/root_system.tscn" id="3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pool"]
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/deep_color = Color(0.02, 0.17, 0.22, 1)
+shader_parameter/reflect_color = Color(0.28, 0.84, 0.90, 1)
+shader_parameter/caustic_color = Color(0.68, 0.98, 1, 1)
+shader_parameter/gold_sun_color = Color(1, 0.88, 0.58, 1)
+shader_parameter/flow_speed = 0.72
+shader_parameter/ripple_scale = 7.5
+shader_parameter/alpha_strength = 0.88
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_pool"]
+material = SubResource("ShaderMaterial_pool")
+size = Vector2(7.0, 3.2)
+
+[node name="WaterPool" type="Node3D" groups=["pf_entity"]]
+script = ExtResource("2")
+pool_radius_x = 3.5
+pool_radius_z = 1.6
+
+[node name="PoolMesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_pool")
+
+[node name="StreamRoots" parent="." instance=ExtResource("3")]
+transform = Transform3D(0.92, 0, 0, 0, 0.88, 0, 0, 0, 0.92, 0, 0.02, -0.15)
+root_archetype = "stream_bridge"
+humidity = 0.92
